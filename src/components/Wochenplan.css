@@ -1,0 +1,91 @@
+.wochenplan-container {
+  font-family: sans-serif;
+  width: 80dvw;
+  margin: 20px -20dvw;
+}
+
+.wochenplan-grid {
+  display: grid;
+  grid-template-columns: 80px repeat(7, 1fr);
+  /* 1 Kopfzeile + gleich hohe Zeilen für jeden Zeitslot */
+  grid-template-rows: 45px repeat(1fr,var(--anzahl-slots), 50px);
+  gap: 4px;
+  background-color: #e0e0e0;
+  border: 1px solid #ccc;
+  height: 90dvh;
+}
+
+.wochenplan-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.wochenplan-topbar h2 {
+  margin: 0;
+}
+
+.btn-pdf {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-pdf:hover {
+  background-color: #bb2d3b;
+}
+
+.pdf-export-bereich {
+  padding: 10px;
+  background-color: #ffffff;
+}
+
+
+.grid-header,
+.grid-zeit,
+.grid-zelle {
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-header {
+  font-weight: bold;
+  background-color: #f4f6f8;
+}
+
+.grid-zeit {
+  font-weight: bold;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+/* Styling für die ausgelesenen Kurse/Termine */
+.grid-termin {
+  background-color: #d1e7dd;
+  border-left: 4px solid #198754;
+  color: #0f5132;
+  padding: 6px 8px;
+  border-radius: 4px;
+  z-index: 2; /* Liegt sauber über den leeren Hintergrund-Zellen */
+
+  display: flex;
+  flex-direction: column;
+  justify-content: top;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.grid-termin span {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin-top: 2px;
+}
