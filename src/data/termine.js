@@ -5,7 +5,6 @@ export const termine = [{
     day: 'Montag',
     start: "08:00",
     end: "14:00",
-    duration: "6",
   },
   {
     id:2,
@@ -14,6 +13,5 @@ export const termine = [{
     day: 'Mittwoch',
     start: "13:00",
     end: "17:00",
-    duration: "4",
   },
 ]
