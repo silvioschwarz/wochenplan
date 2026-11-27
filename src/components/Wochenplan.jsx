@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import html2canvas from "html2canvas";
+import { toPng } from "html-to-image";
 import jsPDF from "jspdf";
 import "./Wochenplan.css";
 
@@ -37,22 +37,20 @@ export default function Wochenplan({ termine = [] }) {
   const planRef = useRef(null);
   const sichereTermine = Array.isArray(termine) ? termine : [];
 
+  // ... innerhalb von Wochenplan:
   const handleExportPdf = async () => {
     const element = planRef.current;
     if (!element) return;
 
-    // Erstellt ein hochauflösendes Bild vom Wochenplan (scale: 2 für scharfe Schrift)
-    const canvas = await html2canvas(element, {
-      scale: 2,
+    // Rendert exakt so, wie der Browser es darstellt (inkl. oklch-Farben)
+    const imgData = await toPng(element, {
+      pixelRatio: 2,
       backgroundColor: "#ffffff",
     });
 
-    const imgData = canvas.toDataURL("image/png");
-
-    // A4-PDF im Querformat ('l' = landscape) erstellen
     const pdf = new jsPDF("l", "mm", "a4");
     const pdfWidth = pdf.internal.pageSize.getWidth();
-    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+    const pdfHeight = (element.offsetHeight * pdfWidth) / element.offsetWidth;
 
     pdf.addImage(imgData, "PNG", 0, 10, pdfWidth, pdfHeight);
     pdf.save("wochenplan.pdf");
