@@ -53,6 +53,7 @@ html, body {
 /* Styling für die Editor-Box */
 .editor-card {
   background: #f8f9fa;
+  color: #111111; /* Überschreibt die weiße Schrift der Haupt-App */
   border: 1px solid #ddd;
   border-radius: 8px;
   padding: 16px;
@@ -61,7 +62,14 @@ html, body {
 .editor-card h3 {
   margin-top: 0;
   margin-bottom: 12px;
+  color: #111111;
 }
+
+.btn-secondary:hover {
+  background: #e9ecef;
+  color: #000000;
+}
+
 
 .editor-actions {
   display: flex;
@@ -78,6 +86,8 @@ html, body {
   cursor: pointer;
   border: 1px solid #ccc;
   background: #fff;
+  color: #111111; /* Macht die Button-Beschriftung wieder lesbar */
+
 }
 
 .btn-upload {

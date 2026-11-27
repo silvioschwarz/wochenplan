@@ -2,6 +2,7 @@
   font-family: sans-serif;
   width: 80dvw;
   margin: 20px -20dvw;
+  color: #111111; /* Überschreibt die weiße Textfarbe deiner Haupt-App */
 }
 
 .wochenplan-grid {
@@ -59,7 +60,9 @@
 .grid-header {
   font-weight: bold;
   background-color: #f4f6f8;
+  color: #111111; /* Sorgt für gut lesbare Wochentage (auch im PDF) */
 }
+
 
 .grid-zeit {
   font-weight: bold;
