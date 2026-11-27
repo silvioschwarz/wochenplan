@@ -35,14 +35,16 @@ jobs:
 
       - name: Copy CSV datasets to public/data
         run: |
-          mkdir -p public/data
-          cp -f data/*.csv public/data/
+          if [ -d "data" ]; then
+            mkdir -p public/data
+            cp -f data/*.csv public/data/
+          fi
 
       - name: Build
         run: npm run build
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
