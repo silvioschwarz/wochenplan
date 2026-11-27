@@ -38,22 +38,40 @@ export default function Wochenplan({ termine = [] }) {
   const sichereTermine = Array.isArray(termine) ? termine : [];
 
   // ... innerhalb von Wochenplan:
-  const handleExportPdf = async () => {
+   const handleExportPdf = async () => {
     const element = planRef.current;
     if (!element) return;
 
-    // Rendert exakt so, wie der Browser es darstellt (inkl. oklch-Farben)
     const imgData = await toPng(element, {
       pixelRatio: 2,
-      backgroundColor: "#ffffff",
+      backgroundColor: '#ffffff',
     });
 
-    const pdf = new jsPDF("l", "mm", "a4");
-    const pdfWidth = pdf.internal.pageSize.getWidth();
-    const pdfHeight = (element.offsetHeight * pdfWidth) / element.offsetWidth;
+    const pdf = new jsPDF('l', 'mm', 'a4');
+    const pageWidth = pdf.internal.pageSize.getWidth();   // 297 mm
+    const pageHeight = pdf.internal.pageSize.getHeight(); // 210 mm
+    const margin = 10; // 10 mm Rand oben/unten/links/rechts
 
-    pdf.addImage(imgData, "PNG", 0, 10, pdfWidth, pdfHeight);
-    pdf.save("wochenplan.pdf");
+    const maxWidth = pageWidth - margin * 2;
+    const maxHeight = pageHeight - margin * 2;
+
+    // Seitenverhältnis des Wochenplans berechnen
+    const ratio = element.offsetWidth / element.offsetHeight;
+
+    let finalWidth = maxWidth;
+    let finalHeight = finalWidth / ratio;
+
+    // Falls der Plan zu hoch für eine A4-Seite ist, an der Höhe ausrichten
+    if (finalHeight > maxHeight) {
+      finalHeight = maxHeight;
+      finalWidth = finalHeight * ratio;
+    }
+
+    // Horizontal auf der Seite zentrieren
+    const xOffset = (pageWidth - finalWidth) / 2;
+
+    pdf.addImage(imgData, 'PNG', xOffset, margin, finalWidth, finalHeight);
+    pdf.save('wochenplan.pdf');
   };
 
   const berechneDauer = (kurs, startIndex, startZeitNormiert) => {
